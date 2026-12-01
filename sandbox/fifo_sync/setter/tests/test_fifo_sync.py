@@ -11,7 +11,7 @@ from pathlib import Path
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ReadOnly, RisingEdge
+from cocotb.triggers import FallingEdge, ReadOnly, RisingEdge
 
 SANDBOX_ROOT = Path(__file__).resolve().parents[2]
 for rel in ("referee/scoreboard", "referee/coverage", "setter/sequences"):
@@ -37,7 +37,11 @@ async def drive_sequence(
     cov: FifoCoverage,
     start_cycle: int = 0,
 ) -> int:
-    """Drive a list of cycle transactions, checking DUT outputs against the Referee."""
+    """Drive a list of cycle transactions, checking DUT outputs against the Referee.
+
+    Always drives inputs in a writable phase (t=0 or FallingEdge) and exits on
+    FallingEdge so consecutive calls to drive_sequence never collide with ReadOnly.
+    """
     cycle = start_cycle
     for txn in txns:
         dut.rst_n.value = txn.rst_n
@@ -68,17 +72,18 @@ async def drive_sequence(
         scb.step(rst_n=txn.rst_n, push=txn.push, wdata=txn.wdata, pop=txn.pop)
         cycle += 1
 
-    # Final post-sequence check
-    await ReadOnly()
-    scb.check_outputs(
-        FifoObs(
-            rdata=int(dut.rdata.value),
-            full=int(dut.full.value),
-            empty=int(dut.empty.value),
-            count=int(dut.count.value),
-        ),
-        cycle=cycle,
-    )
+        # Move to FallingEdge (writable phase, all NBA updates settled) before next drive
+        await FallingEdge(dut.clk)
+        scb.check_outputs(
+            FifoObs(
+                rdata=int(dut.rdata.value),
+                full=int(dut.full.value),
+                empty=int(dut.empty.value),
+                count=int(dut.count.value),
+            ),
+            cycle=cycle,
+        )
+
     return cycle
 
 

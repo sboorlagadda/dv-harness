@@ -46,9 +46,18 @@ help:
 	@echo "  make check-referee  Verify Referee integrity and SVA hygiene"
 	@echo "  make clean          Remove simulation and formal build artifacts"
 
+sim-verify:
+	rm -rf sim_build
+	$(MAKE) sim
+	$(MAKE) check-results
+
 sim-buggy:
 	rm -rf sim_build
 	$(MAKE) sim BUG_INJECT=1
+	$(MAKE) check-results
+
+check-results:
+	@python3 -c "import sys, xml.etree.ElementTree as ET; r = ET.parse('results.xml'); fails = r.findall('.//failure'); print(f'cocotb results.xml: {len(fails)} failure(s)'); sys.exit(1 if fails else 0)"
 
 formal:
 	cd referee/assertions && sby -f fifo_sync.sby bmc cover

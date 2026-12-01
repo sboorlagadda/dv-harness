@@ -44,7 +44,7 @@ jobs:
           pip3 install --break-system-packages "cocotb>=1.9,<2.0" pytest click
 
       - name: Run clean cocotb simulation (Verilator)
-        run: make -C sandbox/fifo_sync sim
+        run: make -C sandbox/fifo_sync sim-verify
 
       - name: Confirm BUG_INJECT is caught by Referee scoreboard
         run: |
