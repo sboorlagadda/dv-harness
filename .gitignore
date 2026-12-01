@@ -16,8 +16,13 @@ results.xml
 *_cover/
 *_prove/
 fifo_sync_bmc/
+fifo_sync_bmc_buggy/
 fifo_sync_cover/
 fifo_sync_prove/
+sandbox/fifo_sync/referee/assertions/fifo_sync/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
 obj_dir/
 work/
 xcelium.d/
