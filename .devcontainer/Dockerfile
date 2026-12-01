@@ -27,7 +27,7 @@ RUN git clone --depth 1 https://github.com/YosysHQ/sby.git /tmp/sby \
 
 # Install Python verification dependencies + Astral uv (for uvx naja-scope)
 RUN pip3 install --no-cache-dir --break-system-packages \
-    cocotb \
+    "cocotb>=1.9,<2.0" \
     pytest \
     click \
     && curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh

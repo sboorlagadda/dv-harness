@@ -12,6 +12,7 @@ SIM ?= verilator
 TOPLEVEL_LANG ?= verilog
 TOPLEVEL := fifo_sync
 MODULE := test_fifo_sync
+COCOTB_TEST_MODULES := test_fifo_sync
 
 VERILOG_SOURCES := $(PWD)/rtl/fifo_sync.sv
 PYTHONPATH := $(PWD)/setter/tests:$(PYTHONPATH)
@@ -46,6 +47,7 @@ help:
 	@echo "  make clean          Remove simulation and formal build artifacts"
 
 sim-buggy:
+	rm -rf sim_build
 	$(MAKE) sim BUG_INJECT=1
 
 formal:

@@ -85,7 +85,7 @@ async def drive_sequence(
 @cocotb.test()
 async def test_reset_and_basic_fill_drain(dut):
     """Directed fill, overflow-ignore, drain, and underflow-ignore sanity test."""
-    cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    cocotb.start_soon(Clock(dut.clk, 10, "ns").start())
     scb = FifoScoreboard(depth=8, data_width=8)
     cov = FifoCoverage(depth=8)
 
@@ -97,7 +97,7 @@ async def test_reset_and_basic_fill_drain(dut):
 @cocotb.test()
 async def test_simultaneous_push_pop(dut):
     """Exercises simultaneous push + pop across wrap-around (catches BUG_INJECT)."""
-    cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    cocotb.start_soon(Clock(dut.clk, 10, "ns").start())
     scb = FifoScoreboard(depth=8, data_width=8)
     cov = FifoCoverage(depth=8)
 
@@ -112,7 +112,7 @@ async def test_constrained_random_traffic(dut):
     seed = int(os.environ.get("RANDOM_SEED", "2026"))
     dut._log.info("Running test_constrained_random_traffic with RANDOM_SEED=%d", seed)
 
-    cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    cocotb.start_soon(Clock(dut.clk, 10, "ns").start())
     scb = FifoScoreboard(depth=8, data_width=8)
     cov = FifoCoverage(depth=8)
 

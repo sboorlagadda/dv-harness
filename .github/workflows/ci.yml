@@ -38,12 +38,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            verilator yosys z3 build-essential python3-pip python3-dev
+            verilator iverilog yosys z3 build-essential python3-pip python3-dev
           git clone --depth 1 https://github.com/YosysHQ/sby.git /tmp/sby
           sudo make -C /tmp/sby install
-          pip3 install --break-system-packages cocotb pytest click
+          pip3 install --break-system-packages "cocotb>=1.9,<2.0" pytest click
 
-      - name: Run clean cocotb simulation
+      - name: Run clean cocotb simulation (Verilator)
         run: make -C sandbox/fifo_sync sim
 
       - name: Confirm BUG_INJECT is caught by Referee scoreboard
@@ -57,3 +57,12 @@ jobs:
 
       - name: Run SymbiYosys BMC + Cover witness verification
         run: make -C sandbox/fifo_sync formal
+
+      - name: Confirm SymbiYosys catches BUG_INJECT with counterexample
+        run: |
+          if make -C sandbox/fifo_sync formal-buggy; then
+            echo "ERROR: Expected formal-buggy to find a counterexample!"
+            exit 1
+          else
+            echo "OK: SymbiYosys found formal counterexample for BUG_INJECT."
+          fi
