@@ -16,7 +16,7 @@ This repository configures Claude Code hooks in `.claude/settings.json`:
 ## Installed Skills & MCP Servers
 
 - **Skills:** Invoke directly from `.claude/skills/`:
-  - `/regression-triage`, `/spec-to-sva`, `/cocotb-bench`, `/formal-prove`, `/waveform-debug`, `/coverage-closure`
+  - `/regression-triage`, `/uvm-port-sync`, `/spec-to-sva`, `/cocotb-bench`, `/formal-prove`, `/waveform-debug`, `/coverage-closure`
 - **MCP Servers:** Copy `.mcp.json.example` to `.mcp.json` (or see `mcp/README.md`) to attach `naja-scope` (elaborated RTL hierarchy) and `waveform-mcp` (VCD/FST waveform queries).
 
 ## Quick Verification Commands

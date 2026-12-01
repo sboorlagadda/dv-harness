@@ -22,9 +22,15 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 # Ordered by priority: capture the primary root cause rather than downstream noise.
+# Supports UVM, SVA, Synopsys VCS, Cadence Xcelium, Siemens Questa, Verilator, cocotb,
+# and Formal (JasperGold / VC Formal / SymbiYosys) log formats.
 ERROR_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("UVM_FATAL", re.compile(r"\bUVM_FATAL\b(?:\s+([^\s(]+(?:\(\d+\))?))?\s*@\s*([^:]+):\s*(?:\[([^\]]+)\])?\s*(.*)")),
     ("UVM_ERROR", re.compile(r"\bUVM_ERROR\b(?:\s+([^\s(]+(?:\(\d+\))?))?\s*@\s*([^:]+):\s*(?:\[([^\]]+)\])?\s*(.*)")),
+    ("VCS_ERROR", re.compile(r"\b(?:Error|Fatal)-\[([^\]]+)\]\s*(.*)")),
+    ("XCELIUM_ERROR", re.compile(r"\b(?:xmsim|xmelab|xmvlog|xrun):\s*\*[EF],([A-Za-z0-9_]+)\s*(.*)")),
+    ("QUESTA_ERROR", re.compile(r"\*\*\s*(?:Error|Fatal)(?:\s*\([^)]+\))?:\s*(?:\(([^)]+)\)\s*)?(.*)")),
+    ("FORMAL_CEX", re.compile(r"\b(?:Property|Assert)\s+([^\s:]+)\s+(?:falsified|failed)\b[:\s]*(.*)", re.IGNORECASE)),
     ("SVA_FAIL", re.compile(r"(?:Assertion|SVA)\s+(?:failed|error)\b[:\s]*(.*)", re.IGNORECASE)),
     ("VERILATOR_ASSERT", re.compile(r"%Error:\s*[^:]+:\d+:\s*Assertion failed in\s*([^:]+):?\s*(.*)")),
     ("COCOTB_FAIL", re.compile(r"(?:AssertionError|SimTimeoutError|FAILED)\b[:\s]*(.*)")),
@@ -33,7 +39,7 @@ ERROR_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 
 SEED_PATTERN = re.compile(r"(?:seed|RANDOM_SEED|ntb_random_seed|svseed)\s*[=:]\s*(\d+)", re.IGNORECASE)
 TEST_PATTERN = re.compile(r"(?:UVM_TESTNAME|test_name|TEST)\s*[=:]\s*([A-Za-z0-9_.\-]+)")
-TIME_PATTERN = re.compile(r"@\s*(\d+(?:\.\d+)?\s*(?:fs|ps|ns|us|ms|s)?)", re.IGNORECASE)
+TIME_PATTERN = re.compile(r"(?:@|\btime\s*:?)\s*(\d+(?:\.\d+)?\s*(?:fs|ps|ns|us|ms|s)?)", re.IGNORECASE)
 PASS_MARKER = re.compile(r"(?:\bTEST\s+PASSED\b|\bUVM_ERROR\s*:\s*0\b.*?\bUVM_FATAL\s*:\s*0\b|PASS=1\s+FAIL=0)", re.DOTALL)
 
 
@@ -117,10 +123,10 @@ def parse_log_file(path: Path) -> FailureRecord | None:
                     if bracket:
                         tag = bracket.group(1)
                         detail = bracket.group(2)
-            elif category == "VERILATOR_ASSERT":
+            elif category in ("VCS_ERROR", "XCELIUM_ERROR", "QUESTA_ERROR", "FORMAL_CEX", "VERILATOR_ASSERT"):
                 ts_m = TIME_PATTERN.search(stripped)
-                timestamp = ts_m.group(1) if ts_m else ""
-                tag = (m.group(1) or "VERILATOR").strip()
+                timestamp = ts_m.group(1).strip() if ts_m else ""
+                tag = (m.group(1) or category).strip()
                 detail = (m.group(2) or stripped).strip()
             else:
                 ts_m = TIME_PATTERN.search(stripped)

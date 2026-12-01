@@ -11,7 +11,8 @@ Use this skill when a simulation or formal run fails and produces a `.vcd` or `.
 
 - **Never dump raw VCD/FST files into the context window** or run `cat` on waveform files.
 - **Query waveforms symbolically** using `waveform-mcp` or `mcp-vcd` (cycle ranges, `$past(signal)`, handshake expressions like `valid && ready`).
-- **Trace structure using elaborated hierarchy** (`naja-scope` MCP or AMIQ DVT MCP) before guessing signal drivers with `grep`.
+- **Commercial waveform formats (`.fsdb`, `.shm`, `.wlf`):** `waveform-mcp` and `mcp-vcd` read open-source **VCD** and **FST** natively. On corporate Verdi / SimVision / Visualizer flows, either dump or extract only a **narrow failure window** (`[T_fail - 200 cycles, T_fail + 20 cycles]`) to VCD/FST (e.g., via `fsdb2vcd` + `vcd2fst` or windowed `$dumpvars`), or use your vendor's local debug bridge. Never convert a multi-gigabyte full-regression FSDB to VCD.
+- **Trace structure using elaborated hierarchy** (`AMIQ DVT MCP` on corporate Linux farms, or `naja-scope` MCP locally) before guessing signal drivers with `grep`.
 
 ## Workflow
 

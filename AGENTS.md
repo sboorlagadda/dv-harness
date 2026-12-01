@@ -54,7 +54,8 @@ Reusable DV workflows live in `.claude/skills/`. Follow the matching skill whene
 
 | Skill | Path | When to Use |
 | :--- | :--- | :--- |
-| **Regression Triage** | `.claude/skills/regression-triage/SKILL.md` | Cluster failing regression logs / UVM errors into root-cause buckets with one representative seed per bucket |
+| **Regression Triage** | `.claude/skills/regression-triage/SKILL.md` | Cluster failing regression logs (UVM, VCS, Xcelium, Questa, Formal, Verilator, cocotb) into root-cause buckets with one representative seed per bucket |
+| **UVM Port Sync** | `.claude/skills/uvm-port-sync/SKILL.md` | Sync UVM 1.2 interfaces, drivers, monitors, and TB bindings across RTL port churn without editing Referee checkers |
 | **Spec-to-SVA** | `.claude/skills/spec-to-sva/SKILL.md` | Translate Markdown/SystemRDL specs into 5 candidate SVA properties + `cover` witnesses in `setter/drafts/` |
 | **cocotb Testbench** | `.claude/skills/cocotb-bench/SKILL.md` | Build or extend Python `cocotb` stimulus, sequences, and protocol drivers against a Referee scoreboard |
 | **Formal Prove** | `.claude/skills/formal-prove/SKILL.md` | Run SymbiYosys BMC + cover witness checks and explain counterexamples cycle-by-cycle |

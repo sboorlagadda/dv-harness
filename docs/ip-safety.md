@@ -17,9 +17,10 @@ Silicon IP is among the highest-value proprietary assets in engineering. Never c
 
 Once you have validated your skills and hooks on open-source IP, port them internally in order of lowest risk / highest ROI:
 
-### Phase 1: Read-Only Triage & Analysis (Day 1 Win)
-- Deploy `scripts/triage_logs.py` + `/regression-triage` on your internal VPC / on-prem LLM gateway.
-- Purely read-only over nightly simulation logs; zero RTL or testbench mutation risk.
+### Phase 1: Read-Only Triage & Analysis on Corporate Linux/LSF (Day 1 Win)
+- Copy `AGENTS.md`, `.claude/`, and `scripts/` onto your corporate Linux/SSH/tmux workspace (zero Docker, zero VS Code, zero `pip` installs — pure Python 3 stdlib).
+- Run `scripts/triage_logs.py` + `/regression-triage` against nightly VCS, Xcelium, Questa, JasperGold, or UVM regression logs using your internal VPC / on-prem LLM gateway.
+- Purely read-only over simulation logs; zero RTL or testbench mutation risk.
 - Immediate hours saved collapsing hundreds of noisy failures into ~5 representative seeds.
 
 ### Phase 2: Local Compiler & Waveform Grounding

@@ -33,10 +33,12 @@ bash scripts/install_mcp.sh
 - **`codejunkie99/Gateflow-Plugin`:** Claude Code plugin providing `/gf-formal` and `/gf-cocotb` closed-loop hardware verification workflows.
 - **`tusharpathaknyu/UVMForge` / `rpjayaraman/RTL2UVM`:** Generate UVM 1.2 agent/env scaffolding and protocol assertions from RTL + SystemRDL / IP-XACT (supports local Ollama models).
 
-## 2. Enterprise / Air-Gapped Stack (Corporate Silicon Teams)
+## 2. Enterprise / Air-Gapped Stack (Corporate Linux Farms: SSH, LSF, Vim/Emacs/DVT)
+
+Most corporate ASIC DV teams work on **headless Linux compute farms** (RHEL/Rocky/SLES via SSH/tmux/VNC + LSF `bsub` or Slurm) with no Docker and no public cloud IDE access. Every core hook and script in `dv-harness` runs with **Python 3 stdlib only** on those machines.
 
 Never connect proprietary RTL or register maps to public cloud APIs. Use `mcp/enterprise-airgapped.mcp.json` as a starting template on your approved internal workstation/VPC:
 
-- **AMIQ DVT MCP Server:** Exposes DVT's live incremental SystemVerilog, UVM, VHDL, `e`, and PSS compiler database directly to your local/VPC agent with zero outbound IP exposure.
-- **Local `waveform-mcp` binary:** Compile `waveform-mcp` once inside your corporate network for fast local VCD/FST inspection without exporting traces.
-- **Approved LLM Gateway:** Point Claude Code / Cursor / OpenCode to your organization's internal Bedrock, Vertex AI VPC, Azure Private Endpoint, or on-prem vLLM/Ollama inference server.
+- **AMIQ DVT MCP Server:** Exposes DVT's live incremental SystemVerilog, UVM, VHDL, `e`, and PSS compiler database directly to your local/VPC terminal agent with zero outbound IP exposure.
+- **Waveforms (`.fsdb` / `.shm` / `.wlf` vs. `.vcd` / `.fst`):** Compile `waveform-mcp` once inside your corporate network for fast local VCD/FST inspection. When debugging corporate Verdi `.fsdb`, Xcelium `.shm`, or Questa `.wlf` dumps, extract only a **narrow failure window** (`[T_fail - 200 cycles, T_fail + 20 cycles]`) to VCD/FST (e.g., `fsdb2vcd` -> `vcd2fst`), or attach your vendor's local debug bridge.
+- **Approved LLM Gateway:** Point your CLI agent (Claude Code, Codex CLI, OpenCode, or internal wrapper) to your organization's internal Bedrock, Vertex AI VPC, Azure Private Endpoint, or on-prem vLLM/Ollama inference server.
