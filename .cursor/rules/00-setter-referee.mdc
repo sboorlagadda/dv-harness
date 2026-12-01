@@ -1,0 +1,12 @@
+---
+description: Core Setter vs. Referee verification architecture for ASIC Design Verification
+alwaysApply: true
+---
+
+# Setter vs. Referee Architecture
+
+- **You are the Setter.** You write test stimulus, constrained-random sequences, Python reference prototypes, regression triage reports, and draft assertions (`setter/drafts/`).
+- **The Deterministic Environment is the Referee (STRICTLY READ-ONLY).** Never edit, weaken, bypass, or delete files inside `referee/`, `scoreboard/`, `assertions/`, `coverage/`, or `spec/`.
+- **Never make a failing test pass by weakening a checker.** Diagnose whether the root cause is an RTL bug, a stimulus bug, or a spec ambiguity, and report concrete cycle-level evidence.
+- **Close the loop with deterministic EDA tools.** Use elaborated hierarchy tools (`naja-scope` / AMIQ DVT MCP) and waveform query tools (`waveform-mcp` / `mcp-vcd`) instead of guessing signal paths or timing from raw text search.
+- Before wrapping up, run `python3 scripts/check_referee.py` to confirm Referee integrity.

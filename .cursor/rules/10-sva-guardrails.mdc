@@ -1,0 +1,15 @@
+---
+description: SystemVerilog Assertions (SVA) and SymbiYosys formal verification guardrails
+globs: ["**/*.sv", "**/*.svh", "**/*.sby"]
+alwaysApply: false
+---
+
+# SVA & Formal Verification Guardrails
+
+Never trust "it compiles" on AI-generated SVA:
+
+1. **Draft in `setter/drafts/` first.** Do not write unreviewed assertions directly into `referee/assertions/`.
+2. **Generate 5 candidate properties** per non-trivial invariant and filter them with a formal solver (SymbiYosys) or simulation.
+3. **Pair every `assert property` with a `cover property` witness** so vacuous antecedents are caught immediately.
+4. **Avoid vacuous anti-patterns:** Never emit `disable iff (1'b1)`, tautological consequents (`|-> 1'b1`), or unclocked concurrent properties.
+5. **Explain counterexamples (CEX) and witness traces** cycle-by-cycle using exact signal names and values.

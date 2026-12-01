@@ -1,0 +1,6 @@
+UVM_INFO @ 0ns: reporter [RNTST] Running test axi_csr_reset_test...
+UVM_INFO @ 0ns: reporter [SEED] UVM_TESTNAME=axi_csr_reset_test ntb_random_seed=4032
+UVM_FATAL tb/axi_mon.sv(84) @ 110ns: uvm_test_top.env.axi_agt.mon [AXI_MON] X/Z detected on axi_awvalid after reset release at addr=0x4000_0048
+--- UVM Report Summary ---
+UVM_ERROR :   0
+UVM_FATAL :   1

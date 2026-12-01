@@ -1,0 +1,7 @@
+UVM_INFO @ 0ns: reporter [RNTST] Running test fifo_wrap_sva_test...
+UVM_INFO @ 0ns: reporter [SEED] UVM_TESTNAME=fifo_wrap_sva_test ntb_random_seed=3022
+Assertion failed: top.u_dut.u_sva.a_count_matches_ref @ 610ns cycle=56 (count drifted from shadow pointer delta)
+UVM_ERROR tb/fifo_scb.sv(118) @ 620ns: uvm_test_top.env.scb [FIFO_SCB] Count mismatch following SVA failure
+--- UVM Report Summary ---
+UVM_ERROR :   1
+UVM_FATAL :   0

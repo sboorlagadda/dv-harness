@@ -1,0 +1,9 @@
+UVM_INFO @ 0ns: reporter [RNTST] Running test fifo_simul_stress_test...
+UVM_INFO @ 0ns: reporter [SEED] UVM_TESTNAME=fifo_simul_stress_test ntb_random_seed=2018
+UVM_INFO @ 50ns: uvm_test_top.env [RST] Reset deasserted.
+UVM_ERROR tb/fifo_scb.sv(118) @ 760ns: uvm_test_top.env.scb [FIFO_SCB] Occupancy mismatch on simultaneous push/pop: expected=4 got=5 wdata=0x88
+UVM_ERROR tb/fifo_scb.sv(142) @ 780ns: uvm_test_top.env.scb [FIFO_SCB] Downstream rdata mismatch after occupancy drift
+UVM_FATAL tb/env.sv(210) @ 50000ns: uvm_test_top.env [PH_TIMEOUT] Simulation reached max drain timeout
+--- UVM Report Summary ---
+UVM_ERROR :   2
+UVM_FATAL :   1

@@ -1,0 +1,59 @@
+name: dv-harness CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  harness-checks:
+    name: Harness Unit Tests & Referee Integrity
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run dv-harness unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify Referee integrity and SVA hygiene
+        run: python3 scripts/check_referee.py --strict-sva
+
+      - name: Verify sample regression triage CLI
+        run: python3 scripts/triage_logs.py sandbox/sample_logs/regression_2026_11_30
+
+  sandbox-eda:
+    name: Sandbox RTL Sim (Verilator + cocotb) & Formal (SymbiYosys)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install open-source EDA toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            verilator yosys z3 build-essential python3-pip python3-dev
+          git clone --depth 1 https://github.com/YosysHQ/sby.git /tmp/sby
+          sudo make -C /tmp/sby install
+          pip3 install --break-system-packages cocotb pytest click
+
+      - name: Run clean cocotb simulation
+        run: make -C sandbox/fifo_sync sim
+
+      - name: Confirm BUG_INJECT is caught by Referee scoreboard
+        run: |
+          if make -C sandbox/fifo_sync sim-buggy; then
+            echo "ERROR: Expected sim-buggy to fail Referee scoreboard!"
+            exit 1
+          else
+            echo "OK: Referee scoreboard caught BUG_INJECT as expected."
+          fi
+
+      - name: Run SymbiYosys BMC + Cover witness verification
+        run: make -C sandbox/fifo_sync formal

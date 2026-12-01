@@ -1,0 +1,25 @@
+[tasks]
+bmc
+cover
+bmc_buggy
+
+[options]
+bmc: mode bmc
+bmc: depth 20
+cover: mode cover
+cover: depth 20
+bmc_buggy: mode bmc
+bmc_buggy: depth 20
+
+[engines]
+smtbmc z3
+
+[script]
+bmc: read -formal -sv fifo_sync.sv fifo_sync_sva.sv
+cover: read -formal -sv fifo_sync.sv fifo_sync_sva.sv
+bmc_buggy: read -formal -sv -DBUG_INJECT fifo_sync.sv fifo_sync_sva.sv
+prep -top fifo_sync_formal
+
+[files]
+../../rtl/fifo_sync.sv
+fifo_sync_sva.sv

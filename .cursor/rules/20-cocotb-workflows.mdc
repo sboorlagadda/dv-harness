@@ -1,0 +1,13 @@
+---
+description: Python cocotb testbench and stimulus conventions for ASIC DV
+globs: ["**/setter/**/*.py", "**/*test*.py", "**/*tb*.py"]
+alwaysApply: false
+---
+
+# cocotb Verification Conventions
+
+- Keep test stimulus and sequences inside `setter/tests/` and `setter/sequences/`.
+- Import the golden reference model and coverage collector from `referee/scoreboard/` and `referee/coverage/` as read-only dependencies.
+- Drive inputs synchronously on `RisingEdge(dut.clk)` and sample DUT outputs cleanly after `ReadOnly()` or delta-cycle settlement to avoid race conditions.
+- Always support deterministic seeding (`RANDOM_SEED` / `COCOTB_RANDOM_SEED`) and print the active seed at test start so every failing run is reproducible.
+- Enable waveform dumping (VCD/FST) so failures can be inspected via `waveform-mcp` or GTKWave.

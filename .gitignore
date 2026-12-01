@@ -1,0 +1,44 @@
+# Simulation & Formal Build Artifacts
+sim_build/
+results.xml
+*.vcd
+*.fst
+*.fsdb
+*.vpd
+*.shm/
+*.wlf
+*.ucdb
+*.ucis
+*.log
+!sandbox/sample_logs/**/*.log
+*.sby_out/
+*_bmc/
+*_cover/
+*_prove/
+fifo_sync_bmc/
+fifo_sync_cover/
+fifo_sync_prove/
+obj_dir/
+work/
+xcelium.d/
+csrc/
+simv*
+DVEfiles/
+verdiLog/
+novas*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local Agent & Secrets
+.mcp.json
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

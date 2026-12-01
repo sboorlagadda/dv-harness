@@ -1,0 +1,10 @@
+---
+description: Corporate IP safety and local-first boundaries for silicon teams
+alwaysApply: true
+---
+
+# Silicon IP Safety Rules
+
+- Never paste proprietary RTL, register maps, microarchitecture specs, or simulation logs into external cloud models or public MCP endpoints.
+- Keep local experimentation inside `sandbox/` using open-source RTL (such as the included `fifo_sync` block or OpenTitan IP).
+- For proprietary corporate designs, only connect to approved internal VPC / on-prem LLM gateways and local-only compiler bridges (e.g., AMIQ DVT MCP Server).

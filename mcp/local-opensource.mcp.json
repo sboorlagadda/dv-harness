@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "naja-scope": {
+      "command": "uvx",
+      "args": ["naja-scope"],
+      "env": {}
+    },
+    "waveform-mcp": {
+      "command": "waveform-mcp",
+      "args": [],
+      "env": {}
+    },
+    "mcp-vcd": {
+      "command": "uvx",
+      "args": ["mcp-vcd"],
+      "env": {}
+    }
+  }
+}

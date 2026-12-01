@@ -1,0 +1,17 @@
+{
+  "_comment": "Enterprise / Air-Gapped Template — All tools execute strictly inside your corporate network with zero outbound IP exposure. Replace placeholder paths with your internal EDA installations.",
+  "mcpServers": {
+    "dvt-mcp": {
+      "command": "/opt/eda/amiq/dvt/bin/dvt_mcp_server.sh",
+      "args": ["--project", "${WORKSPACE_ROOT}"],
+      "env": {
+        "DVT_HOME": "/opt/eda/amiq/dvt"
+      }
+    },
+    "waveform-mcp-local": {
+      "command": "/usr/local/bin/waveform-mcp",
+      "args": [],
+      "env": {}
+    }
+  }
+}

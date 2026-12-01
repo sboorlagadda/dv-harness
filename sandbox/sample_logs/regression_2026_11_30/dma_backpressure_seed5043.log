@@ -1,0 +1,7 @@
+UVM_INFO @ 0ns: reporter [RNTST] Running test dma_backpressure_test...
+UVM_INFO @ 0ns: reporter [SEED] UVM_TESTNAME=dma_backpressure_test ntb_random_seed=5043
+UVM_INFO @ 25000ns: uvm_test_top.env [BP] Heavy downstream backpressure active
+UVM_FATAL tb/watchdog.sv(52) @ 100000ns: uvm_test_top.env.wd [PH_TIMEOUT] Credit return deadlock detected with pending_txns=21
+--- UVM Report Summary ---
+UVM_ERROR :   0
+UVM_FATAL :   1
